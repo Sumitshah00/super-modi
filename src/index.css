@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 200 100% 97%;
+    --foreground: 240 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+
+    --primary: 210 90% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 95% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 240 5% 45%;
+
+    --accent: 45 100% 55%;
+    --accent-foreground: 240 10% 10%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 40% 90%;
+    --input: 210 40% 90%;
+    --ring: 210 90% 50%;
+
+    --radius: 0.5rem;
+
+    /* Game-specific colors */
+    --game-sky: 200 100% 85%;
+    --game-ground: 30 70% 45%;
+    --game-coin: 45 100% 55%;
+    --game-danger: 0 85% 60%;
+    --game-success: 140 70% 50%;
+    
+    /* Gradients */
+    --gradient-game: linear-gradient(180deg, hsl(200 100% 85%) 0%, hsl(200 90% 70%) 100%);
+    --gradient-button: linear-gradient(135deg, hsl(210 90% 50%) 0%, hsl(210 90% 40%) 100%);
+    --gradient-coin: linear-gradient(135deg, hsl(45 100% 65%) 0%, hsl(35 100% 50%) 100%);
+    
+    /* Shadows */
+    --shadow-game: 0 4px 20px hsl(210 90% 50% / 0.3);
+    --shadow-button: 0 4px 12px hsl(210 90% 30% / 0.4);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Remove ALL borders from canvas elements */
+  canvas {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    margin: 0;
+    padding: 0;
+  }
+
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Ensure body fills viewport on mobile */
+  @media (max-width: 768px) {
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      position: fixed;
+    }
+  }
+
+  /* Remove all black borders and backgrounds in fullscreen (especially important for mobile) */
+  html:fullscreen,
+  html:-webkit-full-screen,
+  html:-moz-full-screen,
+  html:-ms-fullscreen {
+    background: transparent !important;
+  }
+
+  body:has(:fullscreen),
+  body:has(:-webkit-full-screen),
+  body:has(:-moz-full-screen),
+  body:has(:-ms-fullscreen) {
+    background: transparent !important;
+  }
+
+  /* Ensure fullscreen elements have no black borders */
+  :fullscreen {
+    background: transparent !important;
+  }
+
+  :-webkit-full-screen {
+    background: transparent !important;
+  }
+
+  :-moz-full-screen {
+    background: transparent !important;
+  }
+
+  :-ms-fullscreen {
+    background: transparent !important;
+  }
+
+  /* Mobile optimizations */
+  @media (max-width: 768px) {
+    /* Prevent text size adjustment on iOS */
+    html {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    /* Optimize touch interactions */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    /* Better scrolling on mobile */
+    body {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: none;
+    }
+
+    /* Prevent pull-to-refresh on mobile */
+    body {
+      overscroll-behavior-y: contain;
+    }
+  }
+}
